@@ -59,8 +59,6 @@
       <p class="description">{{ tagline }}</p>
     </section>
 
-    <p class="section-label" aria-hidden="true">精选链接</p>
-
     <nav class="links" aria-label="{{ ui.primary_links | default: 'Primary links' }}">
       {% for item in links %}
         {% assign link = item.link %}
@@ -88,7 +86,6 @@
 
     <footer class="footer">
       {{ footer }}
-      <div class="copyright">{{ copyright }}</div>
     </footer>
   </main>
 
