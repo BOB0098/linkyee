@@ -1,10 +1,15 @@
 /* Share button: native share sheet when available, otherwise copy the link.
    Some built-in browsers (e.g. Quark) have no Web Share API and block the
-   clipboard API, so every failure falls through to the next method and the
-   user always gets a visible toast instead of silence. */
+   clipboard API, so when every automatic method fails we open a share
+   sheet with the link in a visible input: the user can tap to select it
+   or long-press to copy it manually. That works in any browser. */
 (function () {
   var btn = document.getElementById('share-button');
   var toast = document.getElementById('share-toast');
+  var sheet = document.getElementById('share-sheet');
+  var sheetInput = document.getElementById('share-sheet-input');
+  var sheetCopy = document.getElementById('share-sheet-copy');
+  var sheetClose = document.getElementById('share-sheet-close');
   if (!btn) return;
 
   var label = btn.querySelector('.share-label');
@@ -27,6 +32,21 @@
       setTimeout(function () { label.textContent = old; }, 1600);
     }
     showToast('链接已复制，快去分享吧');
+  }
+
+  function openSheet() {
+    if (!sheet || !sheetInput) {
+      showToast('复制失败，长按地址栏复制链接分享');
+      return;
+    }
+    sheetInput.value = location.href;
+    sheet.hidden = false;
+    sheetInput.focus();
+    sheetInput.select();
+  }
+
+  function closeSheet() {
+    if (sheet) sheet.hidden = true;
   }
 
   function copyLink() {
@@ -57,7 +77,7 @@
     if (ok) {
       showCopied();
     } else {
-      showToast('复制失败，长按地址栏复制链接分享');
+      openSheet();
     }
   }
 
@@ -76,4 +96,29 @@
     }
     copyLink();
   });
+
+  if (sheetCopy) {
+    sheetCopy.addEventListener('click', function () {
+      if (!sheetInput) return;
+      sheetInput.focus();
+      sheetInput.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      if (ok) {
+        closeSheet();
+        showCopied();
+      } else {
+        showToast('没复制上，长按链接手动复制');
+      }
+    });
+  }
+
+  if (sheetClose) sheetClose.addEventListener('click', closeSheet);
+  if (sheet) {
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) closeSheet();
+    });
+  }
 })();

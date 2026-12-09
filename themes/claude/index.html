@@ -103,6 +103,17 @@
   {% endif %}
   <script src="./scripts.js?v={{ last_modified_at }}"></script>
   <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
+  <div class="share-sheet" id="share-sheet" role="dialog" aria-label="分享此页" hidden>
+    <div class="share-sheet-card">
+      <p class="share-sheet-title">分享此页</p>
+      <input class="share-sheet-input" id="share-sheet-input" type="text" readonly value="">
+      <div class="share-sheet-actions">
+        <button class="share-sheet-copy" id="share-sheet-copy" type="button">复制链接</button>
+        <button class="share-sheet-close" id="share-sheet-close" type="button">关闭</button>
+      </div>
+      <p class="share-sheet-hint">点一下输入框可选中，长按可手动复制</p>
+    </div>
+  </div>
   {% if i18n_enabled %}<script src="./i18n.js?v={{ last_modified_at }}"></script>{% endif %}
 </body>
 </html>
