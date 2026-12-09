@@ -75,7 +75,7 @@ links:
   # → uses GithubRepoStarsCountPlugin + GithubLastCommitPlugin
   - link:
       icon: "fa-brands fa-github"
-      text: "节点站源码 <span class='link-button-text'>({{vars.GithubRepoStarsCountPlugin['BOB0098/nodes']}} ⭐ · last update {{ vars.GithubLastCommitPlugin['BOB0098/nodes'].date }})</span>"
+      text: "节点站源码 <span class='link-button-text'>(last update {{ vars.GithubLastCommitPlugin['BOB0098/nodes'].date }})</span>"
       url: "https://github.com/BOB0098/nodes"
       alt: "节点站源码"
       title: "节点站源码"
