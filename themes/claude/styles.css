@@ -46,7 +46,7 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 64px 20px 48px;
+  padding: 32px 20px 48px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -61,7 +61,7 @@ a { color: inherit; text-decoration: none; }
 /* Profile: flat, no card. Serif display name, negative tracking. */
 .profile {
   text-align: center;
-  padding: 16px 8px 32px;
+  padding: 8px 8px 32px;
   border-bottom: 1px solid var(--hairline);
   margin-bottom: 32px;
 }
@@ -183,6 +183,41 @@ a { color: inherit; text-decoration: none; }
 .link-text { flex: 1; min-width: 0; }
 .link-button-text { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
 .link-arrow { color: var(--muted-soft); font-size: 16px; flex-shrink: 0; }
+
+/* Share button: small pill pinned to the top-right corner. */
+.share-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.share-button:hover,
+.share-button:focus-visible {
+  background: var(--surface-cream-strong);
+  outline: none;
+}
+
+.share-button:active {
+  background: var(--surface-soft);
+}
+
+.share-button i { font-size: 13px; }
 
 /* Socials: only rendered when socials exist (see index.html). */
 .button-container { padding: 8px 0 24px; display: flex; justify-content: center; }

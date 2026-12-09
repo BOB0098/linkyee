@@ -49,6 +49,10 @@
   {% endif %}
 
   <main class="container">
+    <button class="share-button" id="share-button" type="button" aria-label="分享此页">
+      <i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span class="share-label">分享</span>
+    </button>
+
     <section class="profile">
       <img src="{{ avatar }}" alt="{{ ui.profile_picture | default: 'Profile Picture' }}" class="profile-pic" />
       <h1 class="name">{{ name }}</h1>
