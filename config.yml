@@ -72,13 +72,13 @@ links:
       title: "免费节点订阅索引站"
       target: "_blank"
 
-  # → uses GithubRepoStarsCountPlugin + GithubLastCommitPlugin
+  # → 软件资源（夸克网盘分享）
   - link:
-      icon: "fa-brands fa-github"
-      text: "节点站源码 <span class='link-button-text'>(last update {{ vars.GithubLastCommitPlugin['BOB0098/nodes'].date }})</span>"
-      url: "https://github.com/BOB0098/nodes"
-      alt: "节点站源码"
-      title: "节点站源码"
+      icon: "fa-solid fa-cloud"
+      text: "软件资源 <span class='link-button-text'>(夸克网盘)</span>"
+      url: "https://pan.quark.cn/s/edc6f169b64e"
+      alt: "软件资源"
+      title: "软件资源"
       target: "_blank"
 
   - link:
@@ -100,9 +100,9 @@ socials: []
 # Footer
 # -----------------------------------------------------------------------------
 footer: >
-    免费节点订阅索引 · 每天更新
+    我在远方，惜君如常
 
 # Footer copyright message
 # Linkyee is a 100% free, open-source project—feel free to modify the copyright message as you like. :)
 copyright: >
-  © {{ year }} Sage. Based on <a href="https://github.com/ZhgChgLi/linkyee" target="_blank">linkyee</a> (MIT)
+  <a href="https://saka.us.ci/">https://saka.us.ci/</a>
