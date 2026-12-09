@@ -1,0 +1,264 @@
+/* Claude theme for linkyee.
+   Tokens from VoltAgent/awesome-design-md design-md/claude/DESIGN.md (MIT).
+   Cream canvas #faf9f5, ink #141413, coral primary #cc785c, dark #181715.
+   Copernicus / Tiempos Headline are licensed, so the open substitutes from
+   the same DESIGN.md are used: Cormorant Garamond (display, 500) + Inter
+   (body). No dark mode: Claude's cream canvas is the brand, it stays cream.
+   Elevation is color-block first, shadow rare. Primary darkens on press;
+   nothing else changes on hover. */
+
+:root {
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --surface-dark-elevated: #252320;
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --ink: #141413;
+  --body: #3d3d3a;
+  --body-strong: #252523;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+  --accent-teal: #5db8a6;
+  --accent-amber: #e8a55a;
+  --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 20px 48px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Profile: flat, no card. Serif display name, negative tracking. */
+.profile {
+  text-align: center;
+  padding: 16px 8px 32px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 32px;
+}
+
+.profile-pic {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 20px;
+  display: block;
+  border: 1px solid var(--hairline);
+}
+
+.name {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--body);
+  text-wrap: pretty;
+  max-width: 32ch;
+  margin: 0 auto;
+}
+
+/* Caption-uppercase section label, hairline rules. */
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* Secondary links: cream feature cards, hairline border, 8px radius. */
+.link-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  min-height: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.link-button:hover,
+.link-button:focus-visible {
+  background: var(--surface-cream-strong);
+  outline: none;
+}
+
+.link-button:active {
+  background: var(--surface-soft);
+}
+
+/* First link = primary CTA: full coral callout, white text. */
+.links .link-button:first-child {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.links .link-button:first-child:hover,
+.links .link-button:first-child:focus-visible {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+
+.links .link-button:first-child .link-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--on-primary);
+}
+
+.links .link-button:first-child .link-button-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.links .link-button:first-child .link-arrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.link-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.link-icon i { font-size: 14px; }
+.link-text { flex: 1; min-width: 0; }
+.link-button-text { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.link-arrow { color: var(--muted-soft); font-size: 16px; flex-shrink: 0; }
+
+/* Socials: only rendered when socials exist (see index.html). */
+.button-container { padding: 8px 0 24px; display: flex; justify-content: center; }
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.icon-button i { font-size: 16px; }
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  background: var(--surface-card);
+  outline: none;
+}
+
+/* Footer: dark navy band, the Claude footer. Never inverts. */
+.footer {
+  background: var(--surface-dark);
+  color: var(--on-dark-soft);
+  border-radius: 12px;
+  padding: 32px 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.footer a { color: var(--on-dark); border-bottom: 1px solid var(--on-dark-soft); }
+.copyright { margin-top: 8px; font-size: 13px; color: var(--on-dark-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* "Latest" link variant — coral pill badge. */
+.link-button.link-latest { align-items: flex-start; }
+.link-latest-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  vertical-align: 1px;
+}
+.links .link-button:first-child .link-latest-badge {
+  background: var(--on-primary);
+  color: var(--primary);
+}
+.link-latest .link-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+          line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}

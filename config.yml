@@ -7,7 +7,8 @@
 # Theme — directory under ./themes/. Built-ins:
 #   default | minimal-mono | editorial-serif | neo-brutalism
 #   glassmorphism | terminal-retro | paper-card | newsprint
-theme: glassmorphism
+#   claude — custom theme from VoltAgent/awesome-design-md Claude DESIGN.md
+theme: claude
 
 # HTML <html lang> attribute (plain attribute string, no locale file needed)
 lang: "zh-CN"
