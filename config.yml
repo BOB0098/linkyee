@@ -51,8 +51,7 @@ title: "Sage"
 avatar: "https://github.com/BOB0098.png"
 name: "@BOB0098"
 tagline: >-
-    做免费节点订阅索引，运营诚信商行。
-    在 GitHub 上有 {{ vars.GithubProfilePlugin['BOB0098'].followers }} 位关注者，{{ vars.GithubProfilePlugin['BOB0098'].repos }} 个公开仓库。
+    做免费节点订阅索引，每天更新，点开即用。
 
 # -----------------------------------------------------------------------------
 # Links
@@ -65,16 +64,8 @@ tagline: >-
 # -----------------------------------------------------------------------------
 links:
   - link:
-      icon: "fa-brands fa-github"
-      text: "GitHub 个人主页"
-      url: "https://github.com/BOB0098"
-      alt: "Sage 的 GitHub 个人主页"
-      title: "Sage 的 GitHub 个人主页"
-      target: "_blank"
-
-  - link:
       icon: "fa-solid fa-globe"
-      text: "免费节点订阅"
+      text: "免费节点订阅 <span class='link-button-text'>(每天更新，点开即用)</span>"
       url: "https://bob0098.github.io/nodes/"
       alt: "免费节点订阅索引站"
       title: "免费节点订阅索引站"
@@ -89,22 +80,26 @@ links:
       title: "节点站源码"
       target: "_blank"
 
+  - link:
+      icon: "fa-brands fa-github"
+      text: "GitHub 个人主页"
+      url: "https://github.com/BOB0098"
+      alt: "Sage 的 GitHub 个人主页"
+      title: "Sage 的 GitHub 个人主页"
+      target: "_blank"
+
 # -----------------------------------------------------------------------------
 # Social media buttons
 # -----------------------------------------------------------------------------
-socials:
-  - social:
-      icon: "fa-brands fa-github"
-      url: "https://github.com/BOB0098"
-      title: "Sage 的 GitHub"
-      alt: "Sage 的 GitHub"
-      target: "_blank"
+# 已删掉：之前这里只有一个 GitHub 图标、没有文字，在页面上像一张没做完的大卡片。
+# GitHub 已在上面 links 里有一条带文字的按钮，不再重复放。
+socials: []
 
 # -----------------------------------------------------------------------------
 # Footer
 # -----------------------------------------------------------------------------
 footer: >
-    免费节点订阅索引 · 诚信商行
+    免费节点订阅索引 · 每天更新
 
 # Footer copyright message
 # Linkyee is a 100% free, open-source project—feel free to modify the copyright message as you like. :)
